@@ -1,0 +1,13 @@
+erDiagram
+    cliente ||--o{ pedido : faz
+    pedido ||--|{ item_pedido : contem
+    produto ||--o{ item_pedido : vendido_em
+    fornecedor ||--o{ produto : abastece
+    pedido ||--o{ pagamento : paga
+    pedido ||--o| entrega : entregue_por
+    pedido ||--o| comissao_marketplace : gera
+    item_pedido ||--o{ devolucao : devolvido_em
+    produto ||--o{ estoque_movimento : movimenta
+    produto ||--o{ estoque_saldo : saldo
+    cliente ||--o{ evento_navegacao : gera
+    produto ||--o{ evento_navegacao : visto

@@ -1,0 +1,103 @@
+flowchart LR
+    subgraph PROD["PRODUTORES DE DADOS (F02)"]
+        direction TB
+        P01["P01 Cliente"]
+        P02["P02 Plataforma e-commerce"]
+        P03["P03 Marketplaces"]
+        P04["P04 PDV loja fisica"]
+        P05["P05 Gateway de pagamento"]
+        P06["P06 Transportadoras"]
+        P07["P07 ERP estoque/WMS"]
+        P08["P08 ERP financeiro"]
+        P09["P09 Midia paga e CRM"]
+        P10["P10 Fornecedores"]
+    end
+
+    subgraph COL["1. COLETA (F04)"]
+        direction TB
+        CS["Streaming / CDC"]
+        CM["Micro-batch intradiario"]
+        CB["Batch diario / sob demanda"]
+    end
+
+    subgraph PROC["2. PROCESSAMENTO (F04)"]
+        direction TB
+        V["Validacao e deduplicacao"]
+        T["Padronizacao e integracao"]
+        MK["Mascaramento / pseudonimizacao"]
+        CC["Conciliacao"]
+        AG["Calculo de agregados"]
+    end
+
+    subgraph ARM["3. ARMAZENAMENTO - DATA WAREHOUSE (F05)"]
+        direction TB
+        RAW[("RAW<br/>dado original, imutavel")]
+        CUR[("CURADA<br/>modelo dimensional")]
+        AGR[("AGREGADA<br/>metricas prontas")]
+    end
+
+    subgraph DM["DATA MARTS (F06)"]
+        direction TB
+        DMV["Vendas"]
+        DMM["Marketing/Clientes"]
+        DML["Logistica/Estoque"]
+        DMF["Financeiro"]
+    end
+
+    subgraph CONS["CONSUMIDORES (F02)"]
+        direction TB
+        C01["C01 Comercial"]
+        C02["C02 Marketing"]
+        C03["C03 Logistica"]
+        C04["C04 Compras/Estoque"]
+        C05["C05 Financeiro"]
+        C06["C06 Diretoria"]
+        A01["A01 Cientista de dados"]
+    end
+
+    GOV["GOVERNANCA E LGPD (F10)<br/>catalogo, linhagem, qualidade, acesso, retencao<br/>C07 Engenharia de dados e DPO"]
+
+    P01 & P02 & P05 & P07 ==> CS
+    P03 & P04 & P06 ==> CM
+    P08 & P09 & P10 ==> CB
+    P02 & P07 -.->|"catalogo e saldo diario"| CB
+
+    CS & CM & CB ==> RAW
+    RAW --> V --> T --> MK --> CUR
+    T --> CC
+    CC --> CUR
+    CUR --> AG --> AGR
+    CUR --> DM
+    AGR --> DM
+
+    DMV --> C01
+    DMM --> C02
+    DML --> C03 & C04
+    DMF --> C05
+    DM --> C06
+    CUR -->|"leitura mascarada"| A01
+    AGR --> A01
+    A01 -.->|"previsoes e escores"| AGR
+
+    GOV -.- PROC
+    GOV -.- ARM
+    GOV -.- DM
+
+    classDef prod fill:#e3f2fd,stroke:#1565c0,color:#000
+    classDef col fill:#fff3e0,stroke:#ef6c00,color:#000
+    classDef proc fill:#f3e5f5,stroke:#6a1b9a,color:#000
+    classDef raw fill:#efebe9,stroke:#4e342e,color:#000
+    classDef cur fill:#e8f5e9,stroke:#2e7d32,color:#000
+    classDef agr fill:#fffde7,stroke:#f9a825,color:#000
+    classDef dm fill:#e0f7fa,stroke:#00838f,color:#000
+    classDef cons fill:#fce4ec,stroke:#c2185b,color:#000
+    classDef gov fill:#eceff1,stroke:#455a64,stroke-dasharray:4 3,color:#000
+    class P01,P02,P03,P04,P05,P06,P07,P08,P09,P10 prod
+    class CS,CM,CB col
+    class V,T,MK,CC,AG proc
+    class RAW raw
+    class CUR cur
+    class AGR agr
+    class DMV,DMM,DML,DMF dm
+    class C01,C02,C03,C04,C05,C06,A01 cons
+    class GOV gov

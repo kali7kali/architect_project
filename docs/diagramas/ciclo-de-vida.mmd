@@ -1,0 +1,6 @@
+flowchart LR
+    A["1 Geracao"] --> B["2 Coleta"] --> C["3 Raw"] --> D["4 Processamento"] --> E["5 Curada"] --> F["6 Agregada"] --> G["7 Data Marts"] --> H["8 Consumo"]
+    H -.->|"9 retorno de previsoes"| F
+    C --> R["10 Retencao e descarte"]
+    E --> R
+    F --> R

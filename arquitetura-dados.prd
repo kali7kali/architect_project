@@ -1,0 +1,163 @@
+# PRD — Arquitetura de dados para o Atacadão dos esportes
+
+**Estado:** proposta para revisão. **Empresa:** Atacadão dos esportes, indicada pelo solicitante como empresa real. A identidade, o segmento específico e informações internas da empresa ainda não foram verificados neste documento. A arquitetura é uma proposta a ser projetada, não uma descrição de sistemas existentes.
+
+## 1. Resumo executivo
+
+Projetar uma arquitetura de dados personalizada para o contexto de e-commerce informado, identificando produtores e consumidores e representando as camadas de coleta, processamento e armazenamento. A proposta deve incluir um Data Warehouse (DW), suas camadas raw, curada e agregada, e pelo menos dois Data Marts com focos específicos.
+
+Os entregáveis são um diagrama completo com legenda, um documento sobre o ciclo de vida do dado e uma explicação do cenário escolhido. Devem incluir a justificativa de uso de DW em comparação com apenas um banco relacional e uma simulação de dados coletados, como vendas e produtos. Este PRD especifica os entregáveis; não substitui o projeto nem os entrega concluídos.
+
+## 2. Problema e oportunidade
+
+- **Necessidade informada:** definir uma arquitetura que mostre como os dados de um e-commerce são coletados, processados, armazenados e consumidos, incluindo DW e Data Marts.
+- **Oportunidade a avaliar:** organizar dados para consumo analítico em áreas específicas e explicar o papel de cada camada.
+- **Evidências e situação atual:** a definir. Não foram informados sistemas existentes, volumes, dificuldades operacionais ou resultados atuais.
+- **Questões em aberto:** segmento específico da empresa, fontes reais, responsáveis, consumidores, necessidades analíticas, restrições e acesso a informações da empresa.
+
+## 3. Público-alvo
+
+- **Produtores de dados:** pessoas, sistemas ou processos que geram ou disponibilizam os dados de origem; identidades e responsabilidades específicas a definir.
+- **Consumidores de dados:** pessoas, áreas ou sistemas que utilizarão os dados e resultados analíticos; identidades, decisões e necessidades específicas a definir.
+- **Leitores dos entregáveis:** público e nível de detalhamento necessários a definir.
+
+## 4. Objetivos e métricas mensuráveis
+
+| Objetivo | Métrica e medição | Referência atual | Meta | Período |
+| --- | --- | --- | --- | --- |
+| Definir Data Marts com focos específicos | Contagem dos Data Marts identificados e com foco descrito nos entregáveis | A definir | Pelo menos 2 | A definir |
+| Documentar atores e o percurso do dado | Medição e critérios de completude a definir | A definir | A definir | A definir |
+| Apoiar o consumo analítico | Indicador, fonte e método de medição a definir | A definir | A definir | A definir |
+
+O objetivo de consumo analítico é uma proposta para validação; não foi informada uma meta de negócio ou de desempenho.
+
+## 5. Histórias de usuário
+
+As histórias abaixo são propostas de trabalho derivadas do pedido; perfis e benefícios concretos devem ser validados.
+
+- **F01 — Cenário:** como leitor dos entregáveis, quero entender o negócio e o cenário, para interpretar a arquitetura no contexto correto.
+- **F02 — Atores:** como leitor dos entregáveis, quero identificar produtores e consumidores, para entender quem fornece e utiliza dados.
+- **F03 — Camadas e DW:** como leitor dos entregáveis, quero entender as camadas e a escolha do DW, para compreender o papel de cada etapa.
+- **F04 — Data Marts:** como consumidor de dados, quero identificar Data Marts e seus focos, para localizar os dados relevantes à minha análise.
+- **F05 — Simulação de dados:** como leitor dos entregáveis, quero examinar exemplos simulados de dados coletados, para entender o tipo de informação que percorre a arquitetura.
+- **F06 — Diagrama:** como leitor dos entregáveis, quero visualizar arquitetura, fluxos e legenda, para compreender as relações entre seus componentes.
+- **F07 — Ciclo de vida:** como leitor dos entregáveis, quero acompanhar o percurso do dado, para entender sua circulação e utilização.
+
+## 6. Funcionalidades
+
+### F01 — Definir o cenário
+
+- **Consome:** empresa indicada e informações de negócio a confirmar.
+- **Fornece:** explicação do negócio e cenário de e-commerce escolhido.
+- **Capacidades e regras:** distinguir informações confirmadas de hipóteses e lacunas; não apresentar dados internos não verificados como fatos.
+- **Experiência:** apresentar contexto compreensível para o leitor; público e formato detalhado a definir.
+- **Erros:** tratamento de informações conflitantes ou não verificáveis a definir.
+
+### F02 — Identificar atores
+
+- **Consome:** cenário F01 e informações disponíveis sobre origens e usos dos dados.
+- **Fornece:** identificação de produtores e consumidores e de seus papéis.
+- **Capacidades e regras:** distinguir produção de consumo; nomes e responsabilidades reais a confirmar.
+- **Experiência:** apresentar os atores de forma legível no documento e no diagrama.
+- **Erros:** tratamento de papéis desconhecidos ou sobrepostos a definir.
+
+### F03 — Definir camadas e justificar o DW
+
+- **Consome:** cenário F01 e informações disponíveis sobre dados e necessidades analíticas.
+- **Fornece:** definição das camadas de coleta, processamento e armazenamento; identificação e justificativa das camadas raw, curada e agregada do DW; comparação entre o uso de DW e apenas um banco relacional.
+- **Capacidades e regras:** explicar a função das camadas e fundamentar a escolha no contexto; tecnologias, implementação e detalhes não informados estão a definir.
+- **Experiência:** apresentar conceitos e justificativas compreensíveis ao público, a definir.
+- **Erros:** tratamento de dados inválidos e falhas de processamento a definir.
+
+### F04 — Definir Data Marts
+
+- **Consome:** definição do DW em F03 e necessidades de consumo a levantar com F02.
+- **Fornece:** pelo menos dois Data Marts, cada um com foco específico descrito.
+- **Capacidades e regras:** vincular cada Data Mart ao DW e aos consumidores relevantes quando conhecidos; focos, conteúdo e regras de negócio a definir.
+- **Experiência:** tornar claro o objetivo de cada Data Mart para o leitor.
+- **Erros:** tratamento de dados insuficientes ou inconsistentes a definir.
+
+### F05 — Simular dados coletados
+
+- **Consome:** tipos de dados necessários ao cenário; vendas e produtos são exemplos indicados no pedido.
+- **Fornece:** exemplos de dados simulados identificados como fictícios e relacionados às etapas e aos usos relevantes.
+- **Capacidades e regras:** não apresentar dados simulados como registros reais; campos, volumes, formato e regras a definir.
+- **Experiência:** apresentar exemplos que ajudem a entender o fluxo.
+- **Erros:** validação e tratamento de dados simulados inválidos a definir.
+
+### F06 — Produzir diagrama completo com legenda
+
+- **Consome:** cenário F01, atores F02, camadas e DW F03, Data Marts F04 e fluxo relevante de F05.
+- **Fornece:** diagrama e legenda explicando componentes e conexões.
+- **Capacidades e regras:** representar coleta, processamento, armazenamento e consumo; identificar atores, camadas do DW e Data Marts; formato visual detalhado a definir.
+- **Experiência:** fornecer legenda legível e direção compreensível dos fluxos.
+- **Erros:** tratamento de elementos ou relações ainda desconhecidos a definir.
+
+### F07 — Documentar o ciclo de vida do dado
+
+- **Consome:** arquitetura F03–F04, exemplos F05 e diagrama F06.
+- **Fornece:** texto explicativo de como o dado circula e é usado, desde a coleta até o consumo.
+- **Capacidades e regras:** relacionar etapas, camadas, atores e usos conhecidos; retenção, descarte e demais etapas não informadas estão a definir.
+- **Experiência:** permitir acompanhar o percurso sem pressupor conhecimento de sistemas internos.
+- **Erros:** tratamento de falhas e responsabilidades ao longo do ciclo a definir.
+
+## 7. Fora do escopo
+
+Exclusões ainda não foram confirmadas: **a definir**. Este PRD não presume contratação de tecnologia, implantação de infraestrutura ou acesso aos sistemas da empresa.
+
+## 8. Grafo de dependências, prioridades e ondas
+
+As conexões a seguir são **dependências de trabalho propostas**, para revisão, e não decisões confirmadas de implementação. A seta significa “a definição à esquerda informa o trabalho à direita”:
+
+```text
+F01 → F02
+F01 → F03
+F02 → F04
+F03 → F04
+F01, F02, F03, F04, F05 → F06
+F03, F04, F05, F06 → F07
+```
+
+As dependências adicionais de F05 e os responsáveis estão **a definir**. Prioridades e ondas de implementação para F01–F07 estão **a definir**; o grafo não estabelece uma programação aprovada.
+
+## 9. Critérios de aceitação
+
+Os itens abaixo são critérios para revisão dos entregáveis, não marcações de conclusão.
+
+### F01 — Cenário
+
+- [ ] A empresa indicada e o negócio escolhido estão identificados, com informações específicas confirmadas e lacunas sinalizadas.
+- [ ] O cenário de e-commerce é explicado sem atribuir à empresa sistemas ou práticas não verificados.
+
+### F02 — Atores
+
+- [ ] Os atores identificados estão classificados como produtores, consumidores ou ambos, com seus papéis descritos.
+- [ ] Atores e responsabilidades não confirmados estão identificados como pendentes.
+
+### F03 — Camadas e DW
+
+- [ ] Coleta, processamento e armazenamento estão identificados e suas funções explicadas.
+- [ ] Raw, curada e agregada estão identificadas como camadas do DW e justificadas.
+- [ ] A explicação compara o uso do DW com o uso apenas de um banco relacional, relacionando a justificativa ao cenário validado.
+- [ ] Tratamento de erros e regras específicas ainda não definidos estão sinalizados como pendentes.
+
+### F04 — Data Marts
+
+- [ ] Pelo menos dois Data Marts são identificados, cada um com foco específico descrito.
+- [ ] A relação de cada Data Mart com o DW e com consumidores conhecidos está explicada; relações desconhecidas estão sinalizadas.
+
+### F05 — Simulação
+
+- [ ] A simulação apresenta dados coletados pertinentes ao cenário e os identifica como fictícios.
+- [ ] A relação dos exemplos com o fluxo ou consumo de dados está explicada.
+
+### F06 — Diagrama
+
+- [ ] O diagrama identifica atores, coleta, processamento, armazenamento, DW, camadas raw/curada/agregada, pelo menos dois Data Marts e consumo.
+- [ ] Fluxos têm direção compreensível e a legenda explica os elementos e conexões utilizados.
+- [ ] Relações ainda não confirmadas estão diferenciadas de informações validadas.
+
+### F07 — Ciclo de vida
+
+- [ ] O texto descreve como os dados circulam da coleta ao consumo e relaciona as etapas aos componentes do diagrama.
+- [ ] O texto explica como os dados são usados e identifica informações sobre retenção, descarte e falhas ainda não definidas, quando aplicável.
